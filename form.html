@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création de compte</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <div class="conteneur">
+        <h1>Création de compte</h1>
+        
+        <fieldset>
+            <legend>Choisissez un identifiant</legend>
+            <label for="identifiant">Identifiant (4 à 12 lettres)</label>
+            <input type="text" id="identifiant" name="identifiant" minlength="4" maxlength="12" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Quel est votre âge ?</legend>
+            <label for="age">Âge</label>
+            <input type="number" id="age" name="age" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Choisissez un mot de passe</legend>
+            <label for="motdepasse">Mot de passe (une lettre, un chiffre et longueur > 8)</label>
+            <div class="conteneur-motdepasse">
+                <input type="password" id="motdepasse" name="motdepasse" required>
+                <button type="button" class="basculer-motdepasse" aria-label="Afficher le mot de passe">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Vérification du mot de passe</legend>
+            <label for="confirmer-motdepasse">Resaisir le mot de passe</label>
+            <div class="conteneur-motdepasse">
+                <input type="password" id="confirmer-motdepasse" name="confirmer-motdepasse" required>
+                <button type="button" class="basculer-motdepasse" aria-label="Afficher le mot de passe">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+            </div>
+        </fieldset>
+
+        <button type="submit" class="bouton-soumettre">Valider</button>
+    </div>
+
+    <script>
+        // Basculer la visibilité du mot de passe
+        document.querySelectorAll('.basculer-motdepasse').forEach(bouton => {
+            bouton.addEventListener('click', function() {
+                const saisie = this.parentElement.querySelector('input');
+                if (saisie.type === 'password') {
+                    saisie.type = 'text';
+                } else {
+                    saisie.type = 'password';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

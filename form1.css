@@ -1,0 +1,42 @@
+h1{
+    text-align: center;
+}
+
+
+.conteneurForm{
+    border: solid;
+    border-width: 0.05rem;
+    max-width: 25rem;
+    margin: 0 auto;
+
+}
+.conteneur {
+    border: solid;
+}
+
+fieldset {
+    display: block;
+    margin-bottom: 15px;
+    margin-left: 1rem;
+    width: 20rem;
+}
+
+label {
+    display: block;
+}
+
+input {
+    display: block;
+    margin-top: 5px;
+    width: 21rem;
+}
+
+button{
+    display: block;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    width: calc(100% - 2rem);
+    padding: 5px;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
